@@ -75,12 +75,6 @@ function Home() {
               La casa è gestita direttamente dai proprietari, che accolgono gli ospiti di persona. Su richiesta
               organizzano anche la navetta da e per l'aeroporto, con un servizio a pagamento.
             </p>
-            <Link
-              to="/contatti"
-              className="mt-6 inline-block rounded-full bg-mare px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-mare-scuro"
-            >
-              Contattaci
-            </Link>
           </div>
         </div>
       </Sezione>

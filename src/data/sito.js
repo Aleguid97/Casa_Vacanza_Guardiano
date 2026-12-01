@@ -10,14 +10,40 @@ export const SITO = {
   slogan: "Casa vacanze fronte spiaggia a Marina di Ragusa",
 };
 
-// TODO: completare telefono e WhatsApp (non presenti nella scheda Booking)
 export const RECAPITI = {
-  email: "aleguid97@gmail.com",
-  telefono: "+39 000 000 0000",
+  email: "terrazzaamarecorallo@gmail.com",
+  telefono: "+39 3490888945",
   indirizzo: "Via Firenze, 97010 Marina di Ragusa (RG)",
   // Numero WhatsApp in formato internazionale, senza + e senza spazi
-  whatsapp: "390000000000",
+  whatsapp: "393490888945",
 };
+
+// Chi ha realizzato il sito: compare nel piè di pagina.
+export const SVILUPPATORE = {
+  nome: "Ale",
+  email: "aleguid97dev@gmail.com",
+};
+
+// Il pulsante "Richiedi disponibilità" apre il programma di posta con la mail già pronta,
+// indirizzata alla casa. L'ospite deve solo compilare date e numero di ospiti.
+const OGGETTO_RICHIESTA = "Richiesta di disponibilità";
+const TESTO_RICHIESTA = [
+  "Buongiorno,",
+  "vorrei sapere se la casa è libera.",
+  "",
+  "Arrivo (data):",
+  "Partenza (data):",
+  "Numero di ospiti:",
+  "",
+  "Nome e cognome:",
+  "Telefono:",
+  "",
+  "Grazie",
+].join("\n");
+
+export const LINK_RICHIESTA = `mailto:${RECAPITI.email}?subject=${encodeURIComponent(
+  OGGETTO_RICHIESTA,
+)}&body=${encodeURIComponent(TESTO_RICHIESTA)}`;
 
 // Codici obbligatori da mostrare anche sul sito diretto (presi dalla scheda Booking
 // della struttura): da far confermare al proprietario prima di pubblicare.

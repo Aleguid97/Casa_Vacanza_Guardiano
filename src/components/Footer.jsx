@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import LogoCorallo from "./LogoCorallo";
 import Decori from "./Decori";
-import { SITO, RECAPITI, CODICI } from "../data/sito";
+import { SITO, RECAPITI, CODICI, SVILUPPATORE } from "../data/sito";
 
 const ANNO = new Date().getFullYear();
 
@@ -10,7 +10,7 @@ const collegamenti = [
   { to: "/galleria", label: "Galleria" },
   { to: "/territorio", label: "Territorio" },
   { to: "/come-prenotare", label: "Come prenotare" },
-  { to: "/contatti", label: "Contatti" },
+  { to: "/faq", label: "FAQ" },
 ];
 
 function Footer() {
@@ -63,6 +63,12 @@ function Footer() {
         </p>
         <p className="mt-1">
           © {ANNO} {SITO.nome}. Tutti i diritti riservati.
+        </p>
+        <p className="mt-1">
+          Sviluppato da {SVILUPPATORE.nome} ·{" "}
+          <a href={`mailto:${SVILUPPATORE.email}`} className="hover:underline">
+            {SVILUPPATORE.email}
+          </a>
         </p>
       </div>
     </footer>

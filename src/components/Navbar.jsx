@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { toggleMenu, chiudiMenu } from "../features/ui/uiSlice";
 import LogoCorallo from "./LogoCorallo";
-import { SITO, STILE_LOGO_NAVBAR } from "../data/sito";
+import { SITO, STILE_LOGO_NAVBAR, LINK_RICHIESTA } from "../data/sito";
 
 const links = [
   { to: "/", label: "Home" },
@@ -11,7 +11,7 @@ const links = [
   { to: "/galleria", label: "Galleria" },
   { to: "/territorio", label: "Territorio" },
   { to: "/come-prenotare", label: "Come prenotare" },
-  { to: "/contatti", label: "Contatti" },
+  { to: "/faq", label: "FAQ" },
 ];
 
 function Navbar() {
@@ -77,12 +77,12 @@ function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <Link
-              to="/contatti"
+            <a
+              href={LINK_RICHIESTA}
               className="hidden rounded-full bg-accento px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-accento-scuro xl:inline-block"
             >
               Richiedi disponibilità
-            </Link>
+            </a>
             <button
               type="button"
               className="rounded-full border border-mare-testo/30 px-4 py-2 text-sm font-medium text-mare-testo transition-colors hover:border-accento hover:bg-accento hover:text-white lg:hidden"
@@ -105,13 +105,13 @@ function Navbar() {
               </li>
             ))}
             <li className="pt-2">
-              <Link
-                to="/contatti"
+              <a
+                href={LINK_RICHIESTA}
                 onClick={() => dispatch(chiudiMenu())}
                 className="block rounded-full bg-accento px-5 py-3 text-center text-sm font-semibold text-white"
               >
                 Richiedi disponibilità
-              </Link>
+              </a>
             </li>
           </ul>
         )}

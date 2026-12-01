@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
+import { LINK_RICHIESTA } from "../data/sito";
 
-function Hero({ etichetta, titolo, sottotitolo, immagine, testoPulsante = "Richiedi disponibilità", link = "/contatti", children }) {
+function Hero({ etichetta, titolo, sottotitolo, immagine, testoPulsante = "Richiedi disponibilità", link = LINK_RICHIESTA, children }) {
   return (
     <section className="relative isolate flex min-h-[78vh] items-center overflow-hidden rounded-tr-[100px] bg-mare-scuro text-white">
       <img src={immagine} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
@@ -14,12 +14,12 @@ function Hero({ etichetta, titolo, sottotitolo, immagine, testoPulsante = "Richi
           <h1 className="text-4xl font-semibold text-white md:text-6xl">{titolo}</h1>
           {sottotitolo && <p className="mt-5 text-lg text-white/90 md:text-xl">{sottotitolo}</p>}
           {children && <div className="mt-6">{children}</div>}
-          <Link
-            to={link}
+          <a
+            href={link}
             className="mt-8 inline-block rounded-full bg-accento px-8 py-3 font-semibold text-white shadow-lg transition-colors hover:bg-accento-scuro"
           >
             {testoPulsante}
-          </Link>
+          </a>
         </div>
       </div>
     </section>
