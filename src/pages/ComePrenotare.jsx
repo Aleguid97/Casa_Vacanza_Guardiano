@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Sezione from "../components/Sezione";
 import { LINK_RICHIESTA } from "../data/sito";
 
@@ -35,7 +36,7 @@ const passi = [
   {
     icona: "messaggio",
     titolo: "Richiedi la disponibilità",
-    testo: "Scrivici le date di arrivo e partenza e il numero di ospiti, per mail o su WhatsApp.",
+    testo: "Compila il modulo con le date di arrivo e partenza e il numero di ospiti, oppure scrivici su WhatsApp.",
   },
   {
     icona: "conferma",
@@ -112,12 +113,12 @@ function ComePrenotare() {
       </div>
 
       <p className="mt-14 text-center">
-        <a
-          href={LINK_RICHIESTA}
+        <Link
+          to={LINK_RICHIESTA}
           className="inline-block rounded-full bg-accento px-8 py-3 font-semibold text-white transition-colors hover:bg-accento-scuro"
         >
           Richiedi disponibilità
-        </a>
+        </Link>
       </p>
     </Sezione>
   );

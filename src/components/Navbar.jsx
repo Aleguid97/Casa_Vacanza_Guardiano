@@ -77,12 +77,12 @@ function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <a
-              href={LINK_RICHIESTA}
+            <Link
+              to={LINK_RICHIESTA}
               className="hidden rounded-full bg-accento px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-accento-scuro xl:inline-block"
             >
               Richiedi disponibilità
-            </a>
+            </Link>
             <button
               type="button"
               className="rounded-full border border-mare-testo/30 px-4 py-2 text-sm font-medium text-mare-testo transition-colors hover:border-accento hover:bg-accento hover:text-white lg:hidden"
@@ -105,13 +105,13 @@ function Navbar() {
               </li>
             ))}
             <li className="pt-2">
-              <a
-                href={LINK_RICHIESTA}
+              <Link
+                to={LINK_RICHIESTA}
                 onClick={() => dispatch(chiudiMenu())}
                 className="block rounded-full bg-accento px-5 py-3 text-center text-sm font-semibold text-white"
               >
                 Richiedi disponibilità
-              </a>
+              </Link>
             </li>
           </ul>
         )}

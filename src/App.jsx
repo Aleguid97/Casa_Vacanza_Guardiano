@@ -12,6 +12,7 @@ import GalleriaPagina from "./pages/Galleria";
 import Territorio from "./pages/Territorio";
 import ComePrenotare from "./pages/ComePrenotare";
 import FaqPagina from "./pages/Faq";
+import RichiediDisponibilita from "./pages/RichiediDisponibilita";
 import NonTrovata from "./pages/NonTrovata";
 
 function ScrollInCima() {
@@ -36,6 +37,7 @@ function App() {
           <Route path="/territorio" element={<Territorio />} />
           <Route path="/come-prenotare" element={<ComePrenotare />} />
           <Route path="/faq" element={<FaqPagina />} />
+          <Route path="/richiedi-disponibilita" element={<RichiediDisponibilita />} />
           <Route path="*" element={<NonTrovata />} />
         </Routes>
       </main>

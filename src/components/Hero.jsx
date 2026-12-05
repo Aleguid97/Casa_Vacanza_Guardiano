@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { LINK_RICHIESTA } from "../data/sito";
 
 function Hero({ etichetta, titolo, sottotitolo, immagine, testoPulsante = "Richiedi disponibilità", link = LINK_RICHIESTA, children }) {
@@ -14,12 +15,12 @@ function Hero({ etichetta, titolo, sottotitolo, immagine, testoPulsante = "Richi
           <h1 className="text-4xl font-semibold text-white md:text-6xl">{titolo}</h1>
           {sottotitolo && <p className="mt-5 text-lg text-white/90 md:text-xl">{sottotitolo}</p>}
           {children && <div className="mt-6">{children}</div>}
-          <a
-            href={link}
+          <Link
+            to={link}
             className="mt-8 inline-block rounded-full bg-accento px-8 py-3 font-semibold text-white shadow-lg transition-colors hover:bg-accento-scuro"
           >
             {testoPulsante}
-          </a>
+          </Link>
         </div>
       </div>
     </section>

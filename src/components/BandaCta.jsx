@@ -1,4 +1,5 @@
 import SimboloBarca from "./SimboloBarca";
+import { Link } from "react-router-dom";
 import { LINK_RICHIESTA } from "../data/sito";
 
 function BandaCta({ titolo, testo, testoPulsante = "Richiedi disponibilità", link = LINK_RICHIESTA }) {
@@ -9,12 +10,12 @@ function BandaCta({ titolo, testo, testoPulsante = "Richiedi disponibilità", li
       <div className="relative mx-auto max-w-3xl px-4">
         <h2 className="text-3xl font-semibold text-white md:text-4xl">{titolo}</h2>
         {testo && <p className="mt-4 text-lg text-white/85">{testo}</p>}
-        <a
-          href={link}
+        <Link
+          to={link}
           className="mt-8 inline-block rounded-full bg-white px-8 py-3 font-semibold text-mare-scuro transition-colors hover:bg-sabbia"
         >
           {testoPulsante}
-        </a>
+        </Link>
       </div>
     </section>
   );

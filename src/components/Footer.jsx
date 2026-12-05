@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import LogoCorallo from "./LogoCorallo";
 import Decori from "./Decori";
-import { SITO, RECAPITI, CODICI, SVILUPPATORE } from "../data/sito";
+import { SITO, RECAPITI, CODICI, SVILUPPATORE, linkGmail } from "../data/sito";
 
 const ANNO = new Date().getFullYear();
 
@@ -35,7 +35,7 @@ function Footer() {
               </a>
             </li>
             <li>
-              <a href={`mailto:${RECAPITI.email}`} className="hover:underline">
+              <a href={linkGmail(RECAPITI.email)} target="_blank" rel="noopener noreferrer" className="hover:underline">
                 {RECAPITI.email}
               </a>
             </li>
@@ -66,7 +66,7 @@ function Footer() {
         </p>
         <p className="mt-1">
           Sviluppato da {SVILUPPATORE.nome} ·{" "}
-          <a href={`mailto:${SVILUPPATORE.email}`} className="hover:underline">
+          <a href={linkGmail(SVILUPPATORE.email)} target="_blank" rel="noopener noreferrer" className="hover:underline">
             {SVILUPPATORE.email}
           </a>
         </p>

@@ -24,26 +24,17 @@ export const SVILUPPATORE = {
   email: "aleguid97dev@gmail.com",
 };
 
-// Il pulsante "Richiedi disponibilità" apre il programma di posta con la mail già pronta,
-// indirizzata alla casa. L'ospite deve solo compilare date e numero di ospiti.
-const OGGETTO_RICHIESTA = "Richiesta di disponibilità";
-const TESTO_RICHIESTA = [
-  "Buongiorno,",
-  "vorrei sapere se la casa è libera.",
-  "",
-  "Arrivo (data):",
-  "Partenza (data):",
-  "Numero di ospiti:",
-  "",
-  "Nome e cognome:",
-  "Telefono:",
-  "",
-  "Grazie",
-].join("\n");
+// Pagina con il modulo: tutti i pulsanti "Richiedi disponibilità" portano qui.
+export const LINK_RICHIESTA = "/richiedi-disponibilita";
 
-export const LINK_RICHIESTA = `mailto:${RECAPITI.email}?subject=${encodeURIComponent(
-  OGGETTO_RICHIESTA,
-)}&body=${encodeURIComponent(TESTO_RICHIESTA)}`;
+// Link che apre Gmail nel browser con la mail già indirizzata (e, se serve, oggetto e testo).
+// Si usa al posto di mailto:, che aprirebbe il programma di posta predefinito del computer.
+export function linkGmail(destinatario, oggetto = "", corpo = "") {
+  const parametri = [`to=${encodeURIComponent(destinatario)}`];
+  if (oggetto) parametri.push(`su=${encodeURIComponent(oggetto)}`);
+  if (corpo) parametri.push(`body=${encodeURIComponent(corpo)}`);
+  return `https://mail.google.com/mail/?view=cm&fs=1&${parametri.join("&")}`;
+}
 
 // Codici obbligatori da mostrare anche sul sito diretto (presi dalla scheda Booking
 // della struttura): da far confermare al proprietario prima di pubblicare.
