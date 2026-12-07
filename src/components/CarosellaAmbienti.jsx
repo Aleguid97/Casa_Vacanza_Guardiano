@@ -100,7 +100,7 @@ function CarosellaAmbienti({ ambienti }) {
                 draggable="false"
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/60 via-55% to-black/10" />
 
               <div
                 className={`absolute inset-x-0 bottom-0 p-6 text-white motion-safe:transition-opacity motion-safe:duration-500 md:p-8 lg:p-10 ${

@@ -7,14 +7,14 @@ export const numeri = [
   { valore: "75 m²", etichetta: "con terrazza e giardino" },
 ];
 
-// Immagini di esempio: sostituisci i file in public/img con le foto vere.
+// Foto della casa in public/img.
 export const ambienti = [
   {
     id: "terrazza",
     nome: "Terrazza e giardino",
     descrizione:
       "Una veranda ampia e attrezzata, affacciata sul mare: colazione, lettura o cena a lume di candela con il rumore delle onde.",
-    immagine: "/img/terrazza.svg",
+    immagine: "/img/terrazza-sedie.webp",
     dotazioni: ["Terrazza solarium", "Zona pranzo all'aperto", "Ombrelloni e lettini", "Giardino"],
   },
   {
@@ -22,7 +22,7 @@ export const ambienti = [
     nome: "Camera matrimoniale",
     letto: "Letto matrimoniale",
     descrizione: "Una camera tranquilla e insonorizzata per riposare, con armadio e zanzariere.",
-    immagine: "/img/camera-matrimoniale.svg",
+    immagine: "/img/camera-matrimoniale.webp",
     dotazioni: ["Armadio", "Zanzariere", "Aria condizionata"],
   },
   {
@@ -30,7 +30,7 @@ export const ambienti = [
     nome: "Seconda camera",
     letto: "Divano letto",
     descrizione: "Una seconda camera con divano letto, comoda per altri due ospiti o per i bambini.",
-    immagine: "/img/camera-divano.svg",
+    immagine: "/img/seconda-camera.webp",
     dotazioni: ["Divano letto", "Zanzariere", "Culla su richiesta"],
   },
   {
@@ -38,7 +38,7 @@ export const ambienti = [
     nome: "Cucina e soggiorno",
     descrizione:
       "Una cucina attrezzata per cucinare con calma e una zona pranzo con divano e TV a schermo piatto.",
-    immagine: "/img/cucina.svg",
+    immagine: "/img/cucina.webp",
     dotazioni: ["Forno e piano cottura", "Lavatrice", "Macchina del caffè", "Seggiolone"],
   },
 ];

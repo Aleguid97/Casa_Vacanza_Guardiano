@@ -43,7 +43,7 @@ function Home() {
         etichetta="Marina di Ragusa"
         titolo={SITO.nome}
         sottotitolo="Una casa vacanze fronte spiaggia, con una grande terrazza affacciata sul mare e il rumore delle onde a ogni ora del giorno."
-        immagine="/img/hero.svg"
+        immagine="/img/tramonto.webp"
       >
         <BadgePosizione />
       </Hero>
@@ -59,8 +59,8 @@ function Home() {
       <Sezione id="la-veranda" sfondo="bg-superficie">
         <div className="grid items-center gap-10 md:grid-cols-2">
           <img
-            src="/img/chi-siamo.svg"
-            alt="La veranda sul mare"
+            src="/img/terrazza-sedie.webp"
+            alt="La veranda sul mare con poltrone e tavolo in vimini"
             loading="lazy"
             className="aspect-4/5 w-full rounded-2xl object-cover"
           />

@@ -1,13 +1,13 @@
-// Immagini di esempio: sostituisci i file in public/img con le foto vere
-// (stesso nome, oppure cambia "src" qui sotto).
-// Le descrizioni seguono le foto presenti nella scheda Booking della struttura.
+// Foto della casa, in public/img. Per aggiungerne una, metti il file in public/img
+// e aggiungi una riga qui sotto con il percorso e una breve descrizione.
 export const foto = [
-  { src: "/img/galleria-1.svg", alt: "La terrazza fronte mare con tavolo e sedie" },
-  { src: "/img/galleria-2.svg", alt: "La casa fronte spiaggia, con alberi e fiori" },
-  { src: "/img/galleria-3.svg", alt: "La camera con due letti" },
-  { src: "/img/galleria-4.svg", alt: "La cucina" },
-  { src: "/img/galleria-5.svg", alt: "Il patio con sedie in vimini" },
-  { src: "/img/galleria-6.svg", alt: "La camera da letto" },
-  { src: "/img/galleria-7.svg", alt: "Il bagno" },
-  { src: "/img/galleria-8.svg", alt: "Il balcone con vista sul mare" },
+  { src: "/img/terrazza-sedie.webp", alt: "La terrazza fronte mare con poltrone e tavolo in vimini" },
+  { src: "/img/veranda-mare.webp", alt: "La veranda con vista sul mare e sulla spiaggia" },
+  { src: "/img/soggiorno.webp", alt: "Il soggiorno con divani e zona pranzo, aperto sulla veranda" },
+  { src: "/img/cucina.webp", alt: "La cucina attrezzata con forno e piano cottura" },
+  { src: "/img/cucina-corridoio.webp", alt: "La cucina vista dal soggiorno, con il corridoio verso le camere" },
+  { src: "/img/camera-matrimoniale.webp", alt: "La camera matrimoniale" },
+  { src: "/img/seconda-camera.webp", alt: "La seconda camera" },
+  { src: "/img/bagno.webp", alt: "Il bagno con doccia" },
+  { src: "/img/tramonto.webp", alt: "Il mare di Marina di Ragusa al tramonto" },
 ];

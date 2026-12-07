@@ -63,7 +63,7 @@ function Campo({ id, label, errore, children }) {
 }
 
 const classeInput = (errore) =>
-  `w-full rounded-md border bg-white px-3 py-2 text-slate-900 [color-scheme:light] focus:outline-none focus:ring-2 focus:ring-accento ${
+  `block w-full min-w-0 max-w-full min-h-11 appearance-none rounded-md border bg-white px-3 py-2 text-left text-slate-900 [color-scheme:light] [&::-webkit-date-and-time-value]:text-left focus:outline-none focus:ring-2 focus:ring-accento ${
     errore ? "border-red-400" : "border-transparent"
   }`;
 
@@ -109,7 +109,7 @@ function RichiediDisponibilita() {
             </p>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 [&>*]:min-w-0">
             <Campo id="nome" label="Nome e cognome *" errore={errori.nome}>
               <input type="text" autoComplete="name" {...attributiCampo("nome")} />
             </Campo>
