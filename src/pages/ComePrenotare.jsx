@@ -89,7 +89,7 @@ function ComePrenotare() {
                   className="absolute top-16 bottom-0 left-8 -ml-px border-l-[3px] border-dotted border-accento/50 md:hidden"
                 />
               )}
-              <span className="relative z-10 flex size-16 shrink-0 items-center justify-center rounded-full bg-mare text-white shadow-md ring-8 ring-sabbia md:mx-auto">
+              <span className="relative z-10 flex size-16 shrink-0 items-center justify-center rounded-full bg-mare text-white shadow-md ring-8 ring-fondo md:mx-auto">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"

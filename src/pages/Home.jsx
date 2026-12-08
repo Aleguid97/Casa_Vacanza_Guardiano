@@ -49,7 +49,7 @@ function Home() {
       </Hero>
 
       <div className="relative z-10 -mt-12 flex justify-center">
-        <LogoCorallo dimensione={160} titolo={`Logo di ${SITO.nome}`} className="shadow-xl ring-8 ring-sabbia" />
+        <LogoCorallo dimensione={160} titolo={`Logo di ${SITO.nome}`} className="shadow-xl ring-8 ring-fondo" />
       </div>
 
       <Sezione titolo="Perché sceglierci" sottotitolo="Tre motivi per cui gli ospiti tornano.">
@@ -59,8 +59,8 @@ function Home() {
       <Sezione id="la-veranda" sfondo="bg-superficie">
         <div className="grid items-center gap-10 md:grid-cols-2">
           <img
-            src="/img/soggiorno.webp"
-            alt="Il salotto, aperto sulla veranda e sul mare"
+            src="/img/veranda-mare.webp"
+            alt="La veranda con il tavolino, i fiori e il mare davanti"
             loading="lazy"
             className="aspect-4/5 w-full rounded-2xl object-cover"
           />

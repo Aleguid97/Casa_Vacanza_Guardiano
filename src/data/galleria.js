@@ -8,7 +8,7 @@ export const foto = [
   { src: "/img/cucina.webp", alt: "La cucina attrezzata con forno e piano cottura" },
   { src: "/img/cucina-corridoio.webp", alt: "La cucina vista dal soggiorno, con il corridoio verso le camere" },
   { src: "/img/camera-matrimoniale.webp", alt: "La camera matrimoniale" },
-  { src: "/img/seconda-camera.webp", alt: "La seconda camera" },
+  { src: "/img/seconda-camera.webp", alt: "La camera matrimoniale" },
   { src: "/img/bagno.webp", alt: "Il bagno con doccia" },
   { src: "/img/tramonto.webp", alt: "Il mare di Marina di Ragusa al tramonto" },
 ];

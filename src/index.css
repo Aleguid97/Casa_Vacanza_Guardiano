@@ -8,6 +8,7 @@
 @theme inline {
   --color-sabbia: var(--c-sabbia);
   --color-sabbia-scuro: var(--c-sabbia-scuro);
+  --color-fondo: var(--c-fondo);
   --color-superficie: var(--c-superficie);
   --color-mare: var(--c-mare);
   --color-mare-scuro: var(--c-mare-scuro);
@@ -38,6 +39,9 @@
   --c-barca-3: #4aa2d6;
   --c-barca-4: #3b6db4;
   --c-barca-5: #5e97cf;
+  /* Sfondo di tutte le pagine: il celeste chiaro scurito con un po' del colore d'accento.
+     Il tema scuro usa il suo fondo di base (vedi sotto). */
+  --c-fondo: color-mix(in srgb, var(--c-sabbia) 84%, var(--c-accento) 16%);
   color-scheme: light;
 }
 
@@ -59,6 +63,9 @@
   --c-barca-3: #7cc4ea;
   --c-barca-4: #ffffff;
   --c-barca-5: #cfe9f7;
+  /* Nel tema scuro il fondo resta quello di base: la miscela con l'accento lo schiarirebbe
+     fino a confonderlo con le sezioni alternate. */
+  --c-fondo: var(--c-sabbia);
   color-scheme: dark;
 }
 
@@ -70,7 +77,7 @@
 
   body {
     margin: 0;
-    background-color: var(--c-sabbia);
+    background-color: var(--c-fondo);
     color: var(--c-inchiostro);
     font-family: system-ui, "Segoe UI", Roboto, sans-serif;
     line-height: 1.6;
@@ -86,10 +93,4 @@
     line-height: 1.15;
     color: var(--c-titoli);
   }
-}
-
-/* Sfondo celeste più deciso per le sezioni chiare della pagina Territorio.
-   Si mescola con il colore d'accento del tema, quindi funziona anche nel tema scuro. */
-.sfondo-celeste {
-  background-color: color-mix(in srgb, var(--c-sabbia) 84%, var(--c-accento) 16%);
 }

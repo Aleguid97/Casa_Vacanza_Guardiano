@@ -7,15 +7,53 @@ export const numeri = [
   { valore: "75 m²", etichetta: "con terrazza e giardino" },
 ];
 
-// Foto della casa in public/img.
+// Le schede del carosello "Gli ambienti". La foto seconda-camera.webp è la stessa camera
+// matrimoniale con un altro copriletto, quindi è solo in galleria.
 export const ambienti = [
   {
     id: "terrazza",
-    nome: "Terrazza e giardino",
+    nome: "La terrazza",
     descrizione:
-      "Una veranda ampia e attrezzata, affacciata sul mare: colazione, lettura o cena a lume di candela con il rumore delle onde.",
+      "Poltrone e tavolo in vimini sotto il pergolato, con il mare davanti: il posto giusto a ogni ora del giorno.",
+    immagine: "/img/terrazza-sedie.webp",
+    dotazioni: ["Terrazza solarium", "Zona pranzo all'aperto", "Ombrelloni e lettini"],
+  },
+  {
+    id: "veranda",
+    nome: "La veranda",
+    descrizione:
+      "Ampia e attrezzata, affacciata sul mare: colazione, lettura o cena a lume di candela con il rumore delle onde.",
+    immagine: "/img/veranda-mare.webp",
+    dotazioni: ["Vista mare", "Arredamento da esterni", "Fronte spiaggia"],
+  },
+  {
+    id: "giardino",
+    nome: "Il giardino",
+    descrizione: "Il giardino davanti alla casa, tra la veranda e il lungomare.",
     immagine: "/img/giardino.webp",
-    dotazioni: ["Terrazza solarium", "Zona pranzo all'aperto", "Ombrelloni e lettini", "Giardino"],
+    dotazioni: ["Giardino", "Patio", "Ingresso privato al piano terra"],
+  },
+  {
+    id: "salotto",
+    nome: "Il salotto",
+    descrizione:
+      "Divani, TV a schermo piatto e zona pranzo, con la porta finestra aperta sulla veranda e sul mare.",
+    immagine: "/img/soggiorno.webp",
+    dotazioni: ["TV a schermo piatto", "Tavolo da pranzo", "Aria condizionata"],
+  },
+  {
+    id: "cucina",
+    nome: "La cucina",
+    descrizione: "Una cucina attrezzata per cucinare con calma, con forno, piano cottura e tutto il necessario.",
+    immagine: "/img/cucina.webp",
+    dotazioni: ["Forno e piano cottura", "Frigorifero", "Macchina del caffè", "Lavatrice"],
+  },
+  {
+    id: "cucina-soggiorno",
+    nome: "Dalla cucina alle camere",
+    descrizione: "La cucina si affaccia sul soggiorno, e dal corridoio si arriva alle camere e ai bagni.",
+    immagine: "/img/cucina-corridoio.webp",
+    dotazioni: ["Seggiolone", "Tostapane", "Bollitore elettrico"],
   },
   {
     id: "camera-matrimoniale",
@@ -26,20 +64,18 @@ export const ambienti = [
     dotazioni: ["Armadio", "Zanzariere", "Aria condizionata"],
   },
   {
-    id: "camera-divano",
-    nome: "Seconda camera",
-    letto: "Divano letto",
-    descrizione: "Una seconda camera con divano letto, comoda per altri due ospiti o per i bambini.",
-    immagine: "/img/seconda-camera.webp",
-    dotazioni: ["Divano letto", "Zanzariere", "Culla su richiesta"],
+    id: "bagno",
+    nome: "I bagni",
+    descrizione: "Due bagni, con doccia o vasca, bidet e asciugacapelli.",
+    immagine: "/img/bagno.webp",
+    dotazioni: ["Asciugacapelli", "Prodotti da bagno in omaggio", "Asciugamani"],
   },
   {
-    id: "cucina",
-    nome: "Cucina e soggiorno",
-    descrizione:
-      "Una cucina attrezzata per cucinare con calma e una zona pranzo con divano e TV a schermo piatto.",
-    immagine: "/img/cucina.webp",
-    dotazioni: ["Forno e piano cottura", "Lavatrice", "Macchina del caffè", "Seggiolone"],
+    id: "tramonto",
+    nome: "Il mare al tramonto",
+    descrizione: "La costa di Marina di Ragusa quando si accendono le luci del borgo, a pochi passi dalla casa.",
+    immagine: "/img/tramonto.webp",
+    dotazioni: ["Fronte spiaggia", "Passeggiata sul lungomare"],
   },
 ];
 

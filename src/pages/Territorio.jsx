@@ -4,16 +4,12 @@ import CardLuogo from "../components/CardLuogo";
 import BandaCta from "../components/BandaCta";
 import { storia, inMarina, barocco, dintorni, dallaCasa, aPiedi } from "../data/territorio";
 
-// Le sezioni chiare di questa pagina usano un celeste più deciso (classe definita in index.css).
-const CELESTE = "sfondo-celeste";
-
 function Territorio() {
   return (
     <>
       <Sezione
         titolo="Marina di Ragusa e dintorni"
         sottotitolo="Un borgo di mare con una lunga storia e, a pochi chilometri, le città barocche di Ragusa Ibla e Scicli, patrimonio UNESCO."
-        sfondo={CELESTE}
       />
 
       <Sezione titolo="Dalla casa" sottotitolo="Distanze approssimative, dalla casa fronte spiaggia." sfondo="bg-superficie">
@@ -27,7 +23,7 @@ function Territorio() {
         </ul>
       </Sezione>
 
-      <Sezione titolo="A due passi da casa" sottotitolo="Per mangiare e muoversi senza prendere l'auto." sfondo={CELESTE}>
+      <Sezione titolo="A due passi da casa" sottotitolo="Per mangiare e muoversi senza prendere l'auto.">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {aPiedi.map((luogo) => (
             <CardLuogo key={luogo.nome} {...luogo} />
@@ -39,7 +35,7 @@ function Territorio() {
         <Cronologia eventi={storia} />
       </Sezione>
 
-      <Sezione titolo="A Marina di Ragusa" sottotitolo="Da vedere e da vivere senza allontanarsi dal borgo." sfondo={CELESTE}>
+      <Sezione titolo="A Marina di Ragusa" sottotitolo="Da vedere e da vivere senza allontanarsi dal borgo.">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {inMarina.map((luogo) => (
             <CardLuogo key={luogo.nome} {...luogo} />
@@ -64,7 +60,7 @@ function Territorio() {
       <Sezione
         titolo="Nei dintorni"
         sottotitolo="Distanze indicative: per Punta Secca e il castello sono quelle dalla casa, per gli altri luoghi dal centro di Marina di Ragusa."
-        sfondo={CELESTE}
+       
       >
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {dintorni.map((luogo) => (
