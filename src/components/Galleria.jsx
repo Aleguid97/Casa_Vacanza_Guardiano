@@ -18,7 +18,7 @@ function Galleria({ foto }) {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         {foto.map((immagine, i) => (
           <li key={immagine.src}>
             <button

@@ -17,7 +17,7 @@ import { recensioni } from "../data/recensioni";
 // Distanze dichiarate nella scheda della struttura (stime del portale)
 const vicini = [
   { nome: "Spiaggia di Caucana e Casuzze", distanza: "1,2 km" },
-  { nome: "Spiaggia di Marina di Ragusa", distanza: "1,8 km" },
+  { nome: "Spiaggia di Marina di Ragusa", distanza: "900 m" },
   { nome: "Castello di Donnafugata", distanza: "14 km" },
 ];
 
@@ -43,7 +43,7 @@ function Home() {
         etichetta="Marina di Ragusa"
         titolo={SITO.nome}
         sottotitolo="Una casa vacanze fronte spiaggia, con una grande terrazza affacciata sul mare e il rumore delle onde a ogni ora del giorno."
-        immagine="/img/tramonto.webp"
+        immagine="/img/terrazza-sedie.webp"
       >
         <BadgePosizione />
       </Hero>
@@ -59,8 +59,8 @@ function Home() {
       <Sezione id="la-veranda" sfondo="bg-superficie">
         <div className="grid items-center gap-10 md:grid-cols-2">
           <img
-            src="/img/terrazza-sedie.webp"
-            alt="La veranda sul mare con poltrone e tavolo in vimini"
+            src="/img/soggiorno.webp"
+            alt="Il salotto, aperto sulla veranda e sul mare"
             loading="lazy"
             className="aspect-4/5 w-full rounded-2xl object-cover"
           />
@@ -98,7 +98,7 @@ function Home() {
 
       <Sezione
         titolo="Marina di Ragusa e dintorni"
-        sottotitolo="Un borgo marinaro con una storia lunga secoli e, a pochi chilometri, borghi, riserve e città barocche."
+        sottotitolo="Un borgo marinaro con una storia lunga secoli e, a pochi chilometri, il barocco di Ragusa Ibla e Scicli, patrimonio UNESCO."
         sfondo="bg-superficie"
       >
         <ul className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-3">

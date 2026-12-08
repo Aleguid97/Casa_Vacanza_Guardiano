@@ -13,7 +13,7 @@ export const domande = [
   {
     domanda: "Quanto dista la spiaggia?",
     risposta:
-      "La casa è fronte spiaggia. Le spiagge di Caucana e Casuzze sono a circa 1,2 chilometri, quella di Marina di Ragusa a circa 1,8 e quella di Punta Secca a circa 4.",
+      "La casa è fronte spiaggia. Le spiagge di Caucana e Casuzze sono a circa 1,2 chilometri, quella di Marina di Ragusa a circa 900 metri e quella di Punta Secca a circa 4.",
   },
   {
     domanda: "Come si paga?",
@@ -28,7 +28,7 @@ export const domande = [
   {
     domanda: "Ci sono ristoranti vicino?",
     risposta:
-      "Sì, a piedi: La Lampara è a circa 250 metri, la Pizzeria a Regola d'Arte a circa 400 e il Terrazzo Azzurro a circa 950.",
+      "Sì, a piedi: il ristorante Holiday è a circa 250 metri, la Pizzeria a Regola d'Arte a circa 400 e il Terrazzo Azzurro a circa 950.",
   },
   {
     domanda: "Si possono portare animali?",

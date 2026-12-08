@@ -87,3 +87,9 @@
     color: var(--c-titoli);
   }
 }
+
+/* Sfondo celeste più deciso per le sezioni chiare della pagina Territorio.
+   Si mescola con il colore d'accento del tema, quindi funziona anche nel tema scuro. */
+.sfondo-celeste {
+  background-color: color-mix(in srgb, var(--c-sabbia) 84%, var(--c-accento) 16%);
+}

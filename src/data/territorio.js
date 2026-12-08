@@ -128,26 +128,34 @@ export const dintorni = [
       "Residenza nobiliare in stile neogotico con un parco di otto ettari, scelta come set per film e serie televisive.",
   },
   {
-    nome: "Scicli",
-    distanza: "17 km",
-    descrizione: "Cittadina barocca della Val di Noto, tra i luoghi della serie del commissario Montalbano.",
-  },
-  {
     nome: "Fornace Penna a Sampieri",
     distanza: "verso Scicli",
     descrizione:
       "Un'antica fabbrica di laterizi affacciata sul mare, monumento di archeologia industriale e set di diverse scene televisive e cinematografiche.",
   },
+];
+
+// Le città del barocco: in evidenza in una sezione a parte della pagina Territorio.
+// Ragusa, Scicli e Modica sono tra le otto città tardo barocche del Val di Noto
+// riconosciute patrimonio UNESCO nel 2002.
+export const barocco = [
   {
-    nome: "Ragusa e Ragusa Ibla",
+    nome: "Ragusa Ibla",
     distanza: "24 km",
     descrizione:
-      "Ibla è il cuore barocco ricostruito dopo il terremoto del 1693 e fa parte del patrimonio UNESCO. Da vedere anche i Giardini Iblei e i ponti della città.",
+      "Il cuore antico di Ragusa, ricostruito dopo il terremoto del 1693: vicoli, scalinate e palazzi nobiliari intorno al Duomo di San Giorgio. Da vedere anche i Giardini Iblei e i ponti della città nuova.",
+  },
+  {
+    nome: "Scicli",
+    distanza: "17 km",
+    descrizione:
+      "Una piccola capitale del barocco tra tre colli: chiese, palazzi decorati e via Mormino Penna, una delle strade più belle della Sicilia. È anche tra i luoghi della serie del commissario Montalbano.",
   },
   {
     nome: "Modica",
     distanza: "27 km",
-    descrizione: "Città barocca costruita su più livelli, famosa anche per il suo cioccolato.",
+    descrizione:
+      "Città barocca costruita su più livelli, con il Duomo di San Giorgio in cima a una lunga scalinata. Famosa anche per il suo cioccolato.",
   },
 ];
 
@@ -155,7 +163,7 @@ export const dintorni = [
 // Sono stime del portale: le distanze reali possono variare.
 export const dallaCasa = [
   { nome: "Spiaggia di Caucana e Casuzze", distanza: "1,2 km" },
-  { nome: "Spiaggia di Marina di Ragusa", distanza: "1,8 km" },
+  { nome: "Spiaggia di Marina di Ragusa", distanza: "900 m" },
   { nome: "Spiaggia di Punta Secca", distanza: "4,1 km" },
   { nome: "Spiaggia Torre di Mezzo", distanza: "7 km" },
   { nome: "Castello di Donnafugata", distanza: "14 km" },
@@ -163,7 +171,7 @@ export const dallaCasa = [
 ];
 
 export const aPiedi = [
-  { nome: "La Lampara", distanza: "250 m", descrizione: "Ristorante." },
+  { nome: "Holiday", distanza: "250 m", descrizione: "Ristorante." },
   { nome: "Pizzeria a Regola d'Arte", distanza: "400 m", descrizione: "Pizzeria." },
   { nome: "Terrazzo Azzurro", distanza: "950 m", descrizione: "Ristorante." },
   { nome: "Centro sportivo comunale", distanza: "1,4 km", descrizione: "Impianti sportivi." },

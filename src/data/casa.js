@@ -14,7 +14,7 @@ export const ambienti = [
     nome: "Terrazza e giardino",
     descrizione:
       "Una veranda ampia e attrezzata, affacciata sul mare: colazione, lettura o cena a lume di candela con il rumore delle onde.",
-    immagine: "/img/terrazza-sedie.webp",
+    immagine: "/img/giardino.webp",
     dotazioni: ["Terrazza solarium", "Zona pranzo all'aperto", "Ombrelloni e lettini", "Giardino"],
   },
   {

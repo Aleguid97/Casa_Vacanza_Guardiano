@@ -4,7 +4,7 @@ import { LINK_RICHIESTA } from "../data/sito";
 function Hero({ etichetta, titolo, sottotitolo, immagine, testoPulsante = "Richiedi disponibilità", link = LINK_RICHIESTA, children }) {
   return (
     <section className="relative isolate flex min-h-[78vh] items-center overflow-hidden rounded-tr-[100px] bg-mare-scuro text-white">
-      <img src={immagine} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <img src={immagine} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-[78%_center] md:object-center" />
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-mare-scuro/85 via-mare-scuro/55 to-transparent" />
 
       <div className="mx-auto w-full max-w-6xl px-4 py-24">

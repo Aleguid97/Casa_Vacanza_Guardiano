@@ -32,7 +32,7 @@ function Decori({ seme = "pagina", quanti, monocromo = false }) {
       alto: -8 + caso() * 96,
       rotazione: Math.round(-22 + caso() * 44),
       specchio: caso() < 0.5 ? -1 : 1,
-      opacita: 0.09 + caso() * 0.07,
+      opacita: 0.16 + caso() * 0.1,
     };
   });
 
