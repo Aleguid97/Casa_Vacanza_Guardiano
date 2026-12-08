@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 import GestoreTema from "./components/GestoreTema";
+import MetaPagina from "./components/MetaPagina";
 import SelettoreTema from "./components/SelettoreTema";
 import { MOSTRA_SELETTORE_TEMA } from "./data/sito";
 import Home from "./pages/Home";
@@ -28,6 +29,7 @@ function App() {
     <>
       <GestoreTema />
       <ScrollInCima />
+      <MetaPagina />
       <Navbar />
       <main>
         <Routes>
