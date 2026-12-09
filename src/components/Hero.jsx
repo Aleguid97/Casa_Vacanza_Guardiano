@@ -14,13 +14,17 @@ function Hero({ etichetta, titolo, sottotitolo, immagine, testoPulsante = "Richi
           )}
           <h1 className="text-4xl font-semibold text-white md:text-6xl">{titolo}</h1>
           {sottotitolo && <p className="mt-5 text-lg text-white/90 md:text-xl">{sottotitolo}</p>}
-          {children && <div className="mt-6">{children}</div>}
-          <Link
-            to={link}
-            className="mt-8 inline-block rounded-full bg-accento px-8 py-3 font-semibold text-white shadow-lg transition-colors hover:bg-accento-scuro"
-          >
-            {testoPulsante}
-          </Link>
+
+          {/* Badge (es. "Fronte spiaggia") e pulsante sulla stessa riga, con la stessa altezza */}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {children}
+            <Link
+              to={link}
+              className="inline-flex items-center rounded-full bg-accento px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/40 shadow-lg transition-colors hover:bg-accento-scuro"
+            >
+              {testoPulsante}
+            </Link>
+          </div>
         </div>
       </div>
     </section>
