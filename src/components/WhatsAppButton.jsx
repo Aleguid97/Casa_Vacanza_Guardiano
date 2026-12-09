@@ -1,11 +1,11 @@
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import { RECAPITI } from "../data/sito";
 
-// Pulsanti fissi in basso a destra: Instagram e WhatsApp, uno accanto all'altro.
+// Pulsanti fissi in basso a destra: Instagram sopra, WhatsApp sotto.
 // Stanno a bottom-20 per non finire sotto il badge "Powered by Netlify".
 function WhatsAppButton() {
   return (
-    <div className="fixed right-5 bottom-20 z-30 flex items-center gap-3">
+    <div className="fixed right-5 bottom-20 z-30 flex flex-col items-center gap-3">
       <a
         href={RECAPITI.instagram}
         target="_blank"
