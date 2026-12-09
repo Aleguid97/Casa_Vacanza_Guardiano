@@ -16,6 +16,8 @@ export const RECAPITI = {
   indirizzo: "Via Firenze, 97010 Marina di Ragusa (RG)",
   // Numero WhatsApp in formato internazionale, senza + e senza spazi
   whatsapp: "393490888945",
+  // Profilo Instagram della casa
+  instagram: "https://www.instagram.com/terrazzaamarecorallo/",
 };
 
 // Chi ha realizzato il sito: compare nel piè di pagina.
