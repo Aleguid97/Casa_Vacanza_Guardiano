@@ -7,6 +7,7 @@ import GestoreTema from "./components/GestoreTema";
 import MetaPagina from "./components/MetaPagina";
 import SelettoreTema from "./components/SelettoreTema";
 import { MOSTRA_SELETTORE_TEMA } from "./data/sito";
+import { percorsoIn } from "./i18n/lingua";
 import Home from "./pages/Home";
 import LaCasa from "./pages/LaCasa";
 import GalleriaPagina from "./pages/Galleria";
@@ -24,6 +25,17 @@ function ScrollInCima() {
   return null;
 }
 
+// Ogni pagina esiste in italiano (es. /territorio) e in inglese (es. /en/territorio)
+const PAGINE = [
+  { percorso: "/", Pagina: Home },
+  { percorso: "/la-casa", Pagina: LaCasa },
+  { percorso: "/galleria", Pagina: GalleriaPagina },
+  { percorso: "/territorio", Pagina: Territorio },
+  { percorso: "/come-prenotare", Pagina: ComePrenotare },
+  { percorso: "/faq", Pagina: FaqPagina },
+  { percorso: "/richiedi-disponibilita", Pagina: RichiediDisponibilita },
+];
+
 function App() {
   return (
     <>
@@ -33,13 +45,11 @@ function App() {
       <Navbar />
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/la-casa" element={<LaCasa />} />
-          <Route path="/galleria" element={<GalleriaPagina />} />
-          <Route path="/territorio" element={<Territorio />} />
-          <Route path="/come-prenotare" element={<ComePrenotare />} />
-          <Route path="/faq" element={<FaqPagina />} />
-          <Route path="/richiedi-disponibilita" element={<RichiediDisponibilita />} />
+          {PAGINE.flatMap(({ percorso, Pagina }) =>
+            ["it", "en"].map((lingua) => (
+              <Route key={`${lingua}${percorso}`} path={percorsoIn(lingua, percorso)} element={<Pagina />} />
+            )),
+          )}
           <Route path="*" element={<NonTrovata />} />
         </Routes>
       </main>

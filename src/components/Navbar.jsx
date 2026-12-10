@@ -3,20 +3,23 @@ import { Link, NavLink } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { toggleMenu, chiudiMenu } from "../features/ui/uiSlice";
 import LogoCorallo from "./LogoCorallo";
+import SelettoreLingua from "./SelettoreLingua";
 import { SITO, STILE_LOGO_NAVBAR, LINK_RICHIESTA } from "../data/sito";
+import { useLingua } from "../i18n/useLingua";
 
 const links = [
   { to: "/", label: "Home" },
-  { to: "/la-casa", label: "La casa" },
-  { to: "/galleria", label: "Galleria" },
-  { to: "/territorio", label: "Territorio" },
-  { to: "/come-prenotare", label: "Come prenotare" },
+  { to: "/la-casa", label: { it: "La casa", en: "The house" } },
+  { to: "/galleria", label: { it: "Galleria", en: "Gallery" } },
+  { to: "/territorio", label: { it: "Territorio", en: "The area" } },
+  { to: "/come-prenotare", label: { it: "Come prenotare", en: "How to book" } },
   { to: "/faq", label: "FAQ" },
 ];
 
 function Navbar() {
   const menuAperto = useSelector((state) => state.ui.menuAperto);
   const dispatch = useDispatch();
+  const { t, p } = useLingua();
   const soloLogo = STILE_LOGO_NAVBAR === "solo-logo";
   const [inCima, setInCima] = useState(true);
 
@@ -30,6 +33,8 @@ function Navbar() {
   }, []);
 
   const grande = inCima && !menuAperto;
+  const chiudi = () => dispatch(chiudiMenu());
+  const testoRichiesta = t({ it: "Richiedi disponibilità", en: "Request availability" });
 
   const classiLink = ({ isActive }) =>
     `block rounded-full px-3 py-2 text-sm font-medium transition-colors xl:px-4 ${
@@ -38,13 +43,13 @@ function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-sabbia-scuro bg-superficie/85 backdrop-blur">
-      <nav aria-label="Principale">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-[4.5rem]">
+      <nav aria-label={t({ it: "Principale", en: "Main" })}>
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 md:h-[4.5rem]">
           {soloLogo ? (
             <Link
-              to="/"
-              aria-label={`${SITO.nome}, vai alla home`}
-              onClick={() => dispatch(chiudiMenu())}
+              to={p("/")}
+              aria-label={t({ it: `${SITO.nome}, vai alla home`, en: `${SITO.nome}, go to the home page` })}
+              onClick={chiudi}
               className="group relative block h-full w-24 shrink-0 md:w-36"
             >
               <span
@@ -60,7 +65,7 @@ function Navbar() {
               </span>
             </Link>
           ) : (
-            <Link to="/" onClick={() => dispatch(chiudiMenu())} className="flex items-center gap-3">
+            <Link to={p("/")} onClick={chiudi} className="flex items-center gap-3">
               <LogoCorallo dimensione={44} variante="simbolo" />
               <span className="font-titolo text-base font-semibold text-titoli sm:text-xl">{SITO.nome}</span>
             </Link>
@@ -69,19 +74,20 @@ function Navbar() {
           <ul className="hidden items-center gap-1 lg:flex">
             {links.map((link) => (
               <li key={link.to}>
-                <NavLink to={link.to} end className={classiLink}>
-                  {link.label}
+                <NavLink to={p(link.to)} end className={classiLink}>
+                  {t(link.label)}
                 </NavLink>
               </li>
             ))}
           </ul>
 
           <div className="flex items-center gap-2">
+            <SelettoreLingua onScelta={chiudi} />
             <Link
-              to={LINK_RICHIESTA}
+              to={p(LINK_RICHIESTA)}
               className="hidden rounded-full bg-accento px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-accento-scuro xl:inline-block"
             >
-              Richiedi disponibilità
+              {testoRichiesta}
             </Link>
             <button
               type="button"
@@ -90,7 +96,7 @@ function Navbar() {
               aria-expanded={menuAperto}
               aria-controls="menu-mobile"
             >
-              {menuAperto ? "Chiudi" : "Menu"}
+              {menuAperto ? t({ it: "Chiudi", en: "Close" }) : "Menu"}
             </button>
           </div>
         </div>
@@ -99,18 +105,18 @@ function Navbar() {
           <ul id="menu-mobile" className="space-y-1 border-t border-sabbia-scuro px-4 py-3 lg:hidden">
             {links.map((link) => (
               <li key={link.to}>
-                <NavLink to={link.to} end className={classiLink} onClick={() => dispatch(chiudiMenu())}>
-                  {link.label}
+                <NavLink to={p(link.to)} end className={classiLink} onClick={chiudi}>
+                  {t(link.label)}
                 </NavLink>
               </li>
             ))}
             <li className="pt-2">
               <Link
-                to={LINK_RICHIESTA}
-                onClick={() => dispatch(chiudiMenu())}
+                to={p(LINK_RICHIESTA)}
+                onClick={chiudi}
                 className="block rounded-full bg-accento px-5 py-3 text-center text-sm font-semibold text-white"
               >
-                Richiedi disponibilità
+                {testoRichiesta}
               </Link>
             </li>
           </ul>

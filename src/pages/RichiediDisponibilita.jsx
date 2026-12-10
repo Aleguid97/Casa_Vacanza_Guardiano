@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Sezione from "../components/Sezione";
 import { RECAPITI, linkGmail } from "../data/sito";
+import { useLingua } from "../i18n/useLingua";
 
 const statoIniziale = {
   nome: "",
@@ -15,29 +16,47 @@ const statoIniziale = {
 // Data locale in formato YYYY-MM-DD (toISOString userebbe UTC)
 const oggi = () => new Date().toLocaleDateString("sv-SE");
 
+// Messaggi di errore: la validazione salva solo la chiave, il testo si sceglie in base alla lingua.
+const MESSAGGI = {
+  nome: { it: "Inserisci il tuo nome.", en: "Please enter your name." },
+  email: { it: "Inserisci un'email valida.", en: "Please enter a valid email address." },
+  arrivo: { it: "Scegli la data di arrivo.", en: "Please choose your arrival date." },
+  arrivoPassato: { it: "La data di arrivo non può essere nel passato.", en: "The arrival date cannot be in the past." },
+  partenza: { it: "Scegli la data di partenza.", en: "Please choose your departure date." },
+  partenzaPrima: { it: "La partenza deve essere successiva all'arrivo.", en: "Departure must be after arrival." },
+  ospiti: { it: "Indica almeno un ospite.", en: "Please enter at least one guest." },
+};
+
 function valida(dati) {
   const errori = {};
-  if (!dati.nome.trim()) errori.nome = "Inserisci il tuo nome.";
-  if (!/^\S+@\S+\.\S+$/.test(dati.email)) errori.email = "Inserisci un'email valida.";
-  if (!dati.arrivo) errori.arrivo = "Scegli la data di arrivo.";
-  else if (dati.arrivo < oggi()) errori.arrivo = "La data di arrivo non può essere nel passato.";
-  if (!dati.partenza) errori.partenza = "Scegli la data di partenza.";
-  else if (dati.arrivo && dati.partenza <= dati.arrivo)
-    errori.partenza = "La partenza deve essere successiva all'arrivo.";
+  if (!dati.nome.trim()) errori.nome = "nome";
+  if (!/^\S+@\S+\.\S+$/.test(dati.email)) errori.email = "email";
+  if (!dati.arrivo) errori.arrivo = "arrivo";
+  else if (dati.arrivo < oggi()) errori.arrivo = "arrivoPassato";
+  if (!dati.partenza) errori.partenza = "partenza";
+  else if (dati.arrivo && dati.partenza <= dati.arrivo) errori.partenza = "partenzaPrima";
   const ospiti = Number(dati.ospiti);
-  if (!Number.isInteger(ospiti) || ospiti < 1) errori.ospiti = "Indica almeno un ospite.";
+  if (!Number.isInteger(ospiti) || ospiti < 1) errori.ospiti = "ospiti";
   return errori;
 }
 
-function costruisciGmail(dati) {
-  const oggetto = `Richiesta disponibilità dal ${dati.arrivo} al ${dati.partenza}`;
+// L'email arriva al proprietario: dalla versione inglese le etichette sono in tutte e due le lingue,
+// così la capisce lui e la capisce l'ospite che la invia.
+function costruisciGmail(dati, lingua) {
+  const en = lingua === "en";
+  const e = (it, inglese) => (en ? `${it} / ${inglese}` : it);
+  const oggetto = en
+    ? `Richiesta disponibilità / Availability request: ${dati.arrivo} - ${dati.partenza}`
+    : `Richiesta disponibilità dal ${dati.arrivo} al ${dati.partenza}`;
   const corpo = [
-    `Nome: ${dati.nome}`,
+    en && "(Richiesta dalla versione inglese del sito)",
+    en && "",
+    `${e("Nome", "Name")}: ${dati.nome}`,
     `Email: ${dati.email}`,
-    dati.telefono && `Telefono: ${dati.telefono}`,
-    `Arrivo: ${dati.arrivo}`,
-    `Partenza: ${dati.partenza}`,
-    `Ospiti: ${dati.ospiti}`,
+    dati.telefono && `${e("Telefono", "Phone")}: ${dati.telefono}`,
+    `${e("Arrivo", "Arrival")}: ${dati.arrivo}`,
+    `${e("Partenza", "Departure")}: ${dati.partenza}`,
+    `${e("Ospiti", "Guests")}: ${dati.ospiti}`,
     "",
     dati.messaggio,
   ]
@@ -68,6 +87,7 @@ const classeInput = (errore) =>
   }`;
 
 function RichiediDisponibilita() {
+  const { lingua, t } = useLingua();
   const [dati, setDati] = useState(statoIniziale);
   const [errori, setErrori] = useState({});
   const [inviato, setInviato] = useState(false);
@@ -83,9 +103,11 @@ function RichiediDisponibilita() {
     const nuoviErrori = valida(dati);
     setErrori(nuoviErrori);
     if (Object.keys(nuoviErrori).length > 0) return;
-    window.open(costruisciGmail(dati), "_blank", "noopener,noreferrer");
+    window.open(costruisciGmail(dati, lingua), "_blank", "noopener,noreferrer");
     setInviato(true);
   };
+
+  const msg = (campo) => (errori[campo] ? t(MESSAGGI[errori[campo]]) : undefined);
 
   const attributiCampo = (nome) => ({
     id: nome,
@@ -101,36 +123,41 @@ function RichiediDisponibilita() {
     <Sezione id="modulo-contatti">
       <div className="mx-auto max-w-2xl">
         <form onSubmit={invia} noValidate className="space-y-4 rounded-2xl bg-mare p-6 shadow-lg md:p-8">
-          <h2 className="text-left text-2xl font-semibold text-white">Richiedi disponibilità</h2>
+          <h2 className="text-left text-2xl font-semibold text-white">
+            {t({ it: "Richiedi disponibilità", en: "Request availability" })}
+          </h2>
 
           {inviato && (
             <p role="status" className="rounded-md bg-green-50 px-3 py-2 text-left text-sm text-green-800">
-              Abbiamo aperto Gmail con la richiesta già compilata: invia l'email per completare.
+              {t({
+                it: "Abbiamo aperto Gmail con la richiesta già compilata: invia l'email per completare.",
+                en: "We have opened Gmail with your request already filled in: send the email to complete it.",
+              })}
             </p>
           )}
 
           <div className="grid gap-4 sm:grid-cols-2 [&>*]:min-w-0">
-            <Campo id="nome" label="Nome e cognome *" errore={errori.nome}>
+            <Campo id="nome" label={t({ it: "Nome e cognome *", en: "Full name *" })} errore={msg("nome")}>
               <input type="text" autoComplete="name" {...attributiCampo("nome")} />
             </Campo>
-            <Campo id="email" label="Email *" errore={errori.email}>
+            <Campo id="email" label="Email *" errore={msg("email")}>
               <input type="email" autoComplete="email" {...attributiCampo("email")} />
             </Campo>
-            <Campo id="telefono" label="Telefono" errore={errori.telefono}>
+            <Campo id="telefono" label={t({ it: "Telefono", en: "Phone" })} errore={msg("telefono")}>
               <input type="tel" autoComplete="tel" {...attributiCampo("telefono")} />
             </Campo>
-            <Campo id="ospiti" label="Ospiti *" errore={errori.ospiti}>
+            <Campo id="ospiti" label={t({ it: "Ospiti *", en: "Guests *" })} errore={msg("ospiti")}>
               <input type="number" min="1" {...attributiCampo("ospiti")} />
             </Campo>
-            <Campo id="arrivo" label="Arrivo *" errore={errori.arrivo}>
+            <Campo id="arrivo" label={t({ it: "Arrivo *", en: "Arrival *" })} errore={msg("arrivo")}>
               <input type="date" min={oggi()} {...attributiCampo("arrivo")} />
             </Campo>
-            <Campo id="partenza" label="Partenza *" errore={errori.partenza}>
+            <Campo id="partenza" label={t({ it: "Partenza *", en: "Departure *" })} errore={msg("partenza")}>
               <input type="date" min={dati.arrivo || oggi()} {...attributiCampo("partenza")} />
             </Campo>
           </div>
 
-          <Campo id="messaggio" label="Messaggio" errore={errori.messaggio}>
+          <Campo id="messaggio" label={t({ it: "Messaggio", en: "Message" })} errore={msg("messaggio")}>
             <textarea rows="4" {...attributiCampo("messaggio")} />
           </Campo>
 
@@ -138,7 +165,7 @@ function RichiediDisponibilita() {
             type="submit"
             className="w-full rounded-full bg-accento px-4 py-1 font-semibold text-white transition-colors hover:bg-accento-scuro sm:w-auto"
           >
-            Invia richiesta
+            {t({ it: "Invia richiesta", en: "Send request" })}
           </button>
         </form>
       </div>

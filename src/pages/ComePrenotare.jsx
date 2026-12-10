@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Sezione from "../components/Sezione";
 import { LINK_RICHIESTA } from "../data/sito";
+import { useLingua } from "../i18n/useLingua";
 
 // Icone semplici a linea, nello stesso stile: scrivere, confermare, versare, arrivare.
 const icone = {
@@ -35,23 +36,35 @@ const icone = {
 const passi = [
   {
     icona: "messaggio",
-    titolo: "Richiedi la disponibilità",
-    testo: "Compila il modulo con le date di arrivo e partenza e il numero di ospiti, oppure scrivici su WhatsApp.",
+    titolo: { it: "Richiedi la disponibilità", en: "Request availability" },
+    testo: {
+      it: "Compila il modulo con le date di arrivo e partenza e il numero di ospiti, oppure scrivici su WhatsApp.",
+      en: "Fill in the form with your arrival and departure dates and the number of guests, or message us on WhatsApp.",
+    },
   },
   {
     icona: "conferma",
-    titolo: "Ricevi la conferma",
-    testo: "Il proprietario verifica il calendario e ti risponde con la conferma e il costo del soggiorno.",
+    titolo: { it: "Ricevi la conferma", en: "Get confirmation" },
+    testo: {
+      it: "Il proprietario verifica il calendario e ti risponde con la conferma e il costo del soggiorno.",
+      en: "The owner checks the calendar and replies with confirmation and the price of your stay.",
+    },
   },
   {
     icona: "caparra",
-    titolo: "Versa la caparra",
-    testo: "Per bloccare le date si paga con bonifico anticipato: ti mandiamo noi i dati per il pagamento.",
+    titolo: { it: "Versa la caparra", en: "Pay the deposit" },
+    testo: {
+      it: "Per bloccare le date si paga con bonifico anticipato: ti mandiamo noi i dati per il pagamento.",
+      en: "To secure your dates you pay by bank transfer in advance: we'll send you the payment details.",
+    },
   },
   {
     icona: "chiavi",
-    titolo: "Arriva e rilassati",
-    testo: "Ti inviamo le indicazioni per l'arrivo. Ricordati di comunicare l'orario previsto: si arriva dalle 14:00 alle 20:00.",
+    titolo: { it: "Arriva e rilassati", en: "Arrive and relax" },
+    testo: {
+      it: "Ti inviamo le indicazioni per l'arrivo. Ricordati di comunicare l'orario previsto: si arriva dalle 14:00 alle 20:00.",
+      en: "We'll send you directions for your arrival. Remember to tell us your expected time: check-in is from 14:00 to 20:00.",
+    },
   },
 ];
 
@@ -59,8 +72,14 @@ const passi = [
 const ONDA = "M0 12 q12.5 -10 25 0" + " t25 0".repeat(15);
 
 function ComePrenotare() {
+  const { t, p } = useLingua();
+  const passiTradotti = t(passi);
+
   return (
-    <Sezione titolo="Come prenotare" sottotitolo="Quattro passi, senza intermediari e senza commissioni.">
+    <Sezione
+      titolo={t({ it: "Come prenotare", en: "How to book" })}
+      sottotitolo={t({ it: "Quattro passi, senza intermediari e senza commissioni.", en: "Four steps, with no intermediaries and no commission." })}
+    >
       <div className="relative mx-auto max-w-5xl">
         {/* Rotta: solo da tablet in su, passa dietro le icone */}
         <svg
@@ -81,7 +100,7 @@ function ComePrenotare() {
         </svg>
 
         <ol className="md:grid md:grid-cols-4">
-          {passi.map((passo, indice) => (
+          {passiTradotti.map((passo, indice) => (
             <li key={passo.titolo} className="relative flex gap-5 pb-10 last:pb-0 md:block md:px-4 md:pb-0 md:text-center">
               {indice < passi.length - 1 && (
                 <span
@@ -114,10 +133,10 @@ function ComePrenotare() {
 
       <p className="mt-14 text-center">
         <Link
-          to={LINK_RICHIESTA}
+          to={p(LINK_RICHIESTA)}
           className="inline-block rounded-full bg-accento px-8 py-3 font-semibold text-white transition-colors hover:bg-accento-scuro"
         >
-          Richiedi disponibilità
+          {t({ it: "Richiedi disponibilità", en: "Request availability" })}
         </Link>
       </p>
     </Sezione>

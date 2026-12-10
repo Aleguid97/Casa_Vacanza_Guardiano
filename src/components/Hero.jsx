@@ -1,7 +1,11 @@
 import { Link } from "react-router-dom";
 import { LINK_RICHIESTA } from "../data/sito";
+import { useLingua } from "../i18n/useLingua";
 
-function Hero({ etichetta, titolo, sottotitolo, immagine, testoPulsante = "Richiedi disponibilità", link = LINK_RICHIESTA, children }) {
+function Hero({ etichetta, titolo, sottotitolo, immagine, testoPulsante, link = LINK_RICHIESTA, children }) {
+  const { t, p } = useLingua();
+  const testo = testoPulsante ?? t({ it: "Richiedi disponibilità", en: "Request availability" });
+
   return (
     <section className="relative isolate flex min-h-[78vh] items-center overflow-hidden rounded-tr-[100px] bg-mare-scuro text-white">
       <img src={immagine} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-[78%_center] md:object-center" />
@@ -19,10 +23,10 @@ function Hero({ etichetta, titolo, sottotitolo, immagine, testoPulsante = "Richi
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {children}
             <Link
-              to={link}
+              to={p(link)}
               className="inline-flex items-center rounded-full bg-accento px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/40 shadow-lg transition-colors hover:bg-accento-scuro"
             >
-              {testoPulsante}
+              {testo}
             </Link>
           </div>
         </div>

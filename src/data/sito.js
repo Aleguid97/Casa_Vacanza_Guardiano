@@ -7,7 +7,10 @@ export const STILE_LOGO_NAVBAR = "solo-logo";
 
 export const SITO = {
   nome: "Terrazza a mare Corallo",
-  slogan: "Casa vacanze fronte spiaggia a Marina di Ragusa",
+  slogan: {
+    it: "Casa vacanze fronte spiaggia a Marina di Ragusa",
+    en: "Beachfront holiday home in Marina di Ragusa",
+  },
 };
 
 export const RECAPITI = {

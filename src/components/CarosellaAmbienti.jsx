@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLingua } from "../i18n/useLingua";
 
 function Freccia({ verso }) {
   return (
@@ -14,6 +15,7 @@ function Freccia({ verso }) {
 function CarosellaAmbienti({ ambienti }) {
   const pista = useRef(null);
   const [attivo, setAttivo] = useState(0);
+  const { t } = useLingua();
   const totale = ambienti.length;
 
   const vaiA = useCallback((indice) => {
@@ -65,11 +67,11 @@ function CarosellaAmbienti({ ambienti }) {
     "absolute top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
   return (
-    <div role="region" aria-roledescription="carosello" aria-label="Gli ambienti della casa" className="relative">
-      <button type="button" aria-label="Ambiente precedente" onClick={indietro} className={`${classeFreccia} left-2 lg:left-4`}>
+    <div role="region" aria-roledescription="carosello" aria-label={t({ it: "Gli ambienti della casa", en: "The rooms of the house" })} className="relative">
+      <button type="button" aria-label={t({ it: "Ambiente precedente", en: "Previous room" })} onClick={indietro} className={`${classeFreccia} left-2 lg:left-4`}>
         <Freccia verso="sinistra" />
       </button>
-      <button type="button" aria-label="Ambiente successivo" onClick={avanti} className={`${classeFreccia} right-2 lg:right-4`}>
+      <button type="button" aria-label={t({ it: "Ambiente successivo", en: "Next room" })} onClick={avanti} className={`${classeFreccia} right-2 lg:right-4`}>
         <Freccia verso="destra" />
       </button>
 
@@ -77,7 +79,7 @@ function CarosellaAmbienti({ ambienti }) {
         ref={pista}
         tabIndex={0}
         onKeyDown={aTastiera}
-        aria-label="Scorri per vedere gli ambienti"
+        aria-label={t({ it: "Scorri per vedere gli ambienti", en: "Scroll to see the rooms" })}
         className="relative flex snap-x snap-mandatory gap-5 overflow-x-auto px-[11%] py-4 [-webkit-mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] [scrollbar-width:none] lg:px-[16%] [&::-webkit-scrollbar]:hidden"
       >
         {ambienti.map((ambiente, i) => {
@@ -87,7 +89,7 @@ function CarosellaAmbienti({ ambienti }) {
               key={ambiente.id}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} di ${totale}`}
+              aria-label={`${i + 1} ${t({ it: "di", en: "of" })} ${totale}`}
               onClick={() => !inPrimoPiano && vaiA(i)}
               className={`relative aspect-4/3 min-w-[78%] shrink-0 snap-center overflow-hidden rounded-3xl bg-mare-scuro shadow-xl motion-safe:transition-all motion-safe:duration-500 lg:aspect-16/10 lg:min-w-[68%] ${
                 inPrimoPiano ? "scale-100 opacity-100" : "scale-[0.92] cursor-pointer opacity-60"
@@ -131,12 +133,12 @@ function CarosellaAmbienti({ ambienti }) {
         })}
       </ul>
 
-      <div className="mt-4 flex justify-center gap-2" role="group" aria-label="Scegli l'ambiente">
+      <div className="mt-4 flex justify-center gap-2" role="group" aria-label={t({ it: "Scegli l'ambiente", en: "Choose a room" })}>
         {ambienti.map((ambiente, i) => (
           <button
             key={ambiente.id}
             type="button"
-            aria-label={`Vai a ${ambiente.nome}`}
+            aria-label={`${t({ it: "Vai a", en: "Go to" })} ${ambiente.nome}`}
             aria-current={i === attivo}
             onClick={() => vaiA(i)}
             className={`h-2.5 rounded-full transition-all duration-300 ${

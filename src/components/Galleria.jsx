@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { useLingua } from "../i18n/useLingua";
 
 function Galleria({ foto }) {
   const [indice, setIndice] = useState(null);
+  const { t } = useLingua();
   const aperta = indice !== null;
   const totale = foto.length;
 
@@ -25,7 +27,7 @@ function Galleria({ foto }) {
               type="button"
               onClick={() => setIndice(i)}
               className="block w-full overflow-hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-mare-testo"
-              aria-label={`Ingrandisci: ${immagine.alt}`}
+              aria-label={`${t({ it: "Ingrandisci", en: "Enlarge" })}: ${immagine.alt}`}
             >
               <img
                 src={immagine.src}
@@ -42,12 +44,12 @@ function Galleria({ foto }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Galleria fotografica"
+          aria-label={t({ it: "Galleria fotografica", en: "Photo gallery" })}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
         >
           <button
             type="button"
-            aria-label="Chiudi la galleria"
+            aria-label={t({ it: "Chiudi la galleria", en: "Close the gallery" })}
             className="absolute inset-0 cursor-default"
             onClick={() => setIndice(null)}
           />
@@ -56,11 +58,11 @@ function Galleria({ foto }) {
             className="absolute right-4 top-4 rounded-full bg-white/15 px-4 py-2 text-sm font-medium text-white hover:bg-white/25"
             onClick={() => setIndice(null)}
           >
-            Chiudi
+            {t({ it: "Chiudi", en: "Close" })}
           </button>
           <button
             type="button"
-            aria-label="Foto precedente"
+            aria-label={t({ it: "Foto precedente", en: "Previous photo" })}
             className="absolute left-2 z-10 rounded-full bg-white/15 px-4 py-3 text-2xl text-white hover:bg-white/25 md:left-6"
             onClick={() => setIndice((i) => (i - 1 + totale) % totale)}
           >
@@ -73,7 +75,7 @@ function Galleria({ foto }) {
           />
           <button
             type="button"
-            aria-label="Foto successiva"
+            aria-label={t({ it: "Foto successiva", en: "Next photo" })}
             className="absolute right-2 z-10 rounded-full bg-white/15 px-4 py-3 text-2xl text-white hover:bg-white/25 md:right-6"
             onClick={() => setIndice((i) => (i + 1) % totale)}
           >

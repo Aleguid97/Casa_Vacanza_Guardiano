@@ -2,10 +2,11 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { impostaPalette, impostaModo } from "../features/ui/uiSlice";
 import { PALETTE } from "../data/palette";
+import { useLingua } from "../i18n/useLingua";
 
 const modi = [
-  { id: "chiaro", etichetta: "Chiaro" },
-  { id: "scuro", etichetta: "Scuro" },
+  { id: "chiaro", etichetta: { it: "Chiaro", en: "Light" } },
+  { id: "scuro", etichetta: { it: "Scuro", en: "Dark" } },
   { id: "auto", etichetta: "Auto" },
 ];
 
@@ -24,6 +25,7 @@ function SelettoreTema() {
   const palette = useSelector((state) => state.ui.palette);
   const modo = useSelector((state) => state.ui.modo);
   const [aperto, setAperto] = useState(false);
+  const { t } = useLingua();
 
   const scegliPalette = (id) => {
     dispatch(impostaPalette(id));
@@ -45,12 +47,15 @@ function SelettoreTema() {
       {aperto && (
         <div
           role="dialog"
-          aria-label="Scelta del tema del sito"
+          aria-label={t({ it: "Scelta del tema del sito", en: "Choose the site theme" })}
           className="mb-3 max-h-[75vh] w-[min(20rem,calc(100vw-2.5rem))] overflow-y-auto rounded-2xl bg-superficie p-4 text-inchiostro shadow-2xl ring-1 ring-sabbia-scuro"
         >
-          <p className="font-titolo text-lg font-semibold text-titoli">Tema del sito</p>
+          <p className="font-titolo text-lg font-semibold text-titoli">{t({ it: "Tema del sito", en: "Site theme" })}</p>
           <p className="mt-1 text-xs text-inchiostro/70">
-            Prova il tema chiaro e scuro: il sito cambia subito. La scelta resta salvata su questo dispositivo.
+            {t({
+              it: "Prova il tema chiaro e scuro: il sito cambia subito. La scelta resta salvata su questo dispositivo.",
+              en: "Try the light and dark theme: the site changes right away. Your choice is saved on this device.",
+            })}
           </p>
 
           {PALETTE.length > 1 && (
@@ -79,7 +84,7 @@ function SelettoreTema() {
             </>
           )}
 
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-mare-testo">Tema</p>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-mare-testo">{t({ it: "Tema", en: "Theme" })}</p>
           <div className="mt-2 grid grid-cols-3 gap-1 rounded-full bg-sabbia p-1">
             {modi.map((voce) => (
               <button
@@ -91,12 +96,15 @@ function SelettoreTema() {
                   modo === voce.id ? "bg-mare text-white" : "text-inchiostro hover:bg-sabbia-scuro"
                 }`}
               >
-                {voce.etichetta}
+                {t(voce.etichetta)}
               </button>
             ))}
           </div>
           <p className="mt-3 text-xs text-inchiostro/70">
-            Questo pannello serve solo per provare: può sparire dal sito finale.
+            {t({
+              it: "Questo pannello serve solo per provare: può sparire dal sito finale.",
+              en: "This panel is only for testing: it can be removed from the final site.",
+            })}
           </p>
         </div>
       )}
@@ -110,7 +118,7 @@ function SelettoreTema() {
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
           <path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Zm-5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm4.5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM18 11.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z" />
         </svg>
-        Tema
+        {t({ it: "Tema", en: "Theme" })}
       </button>
     </div>
   );

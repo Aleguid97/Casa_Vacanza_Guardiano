@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import IconaPin from "./IconaPin";
 import { RECAPITI, LINK_MAPPA } from "../data/sito";
+import { useLingua } from "../i18n/useLingua";
 
 // Etichetta "Fronte spiaggia" con l'indirizzo in sovrimpressione.
 // Si apre passando il mouse, con la tastiera (Tab) o con un tocco su smartphone.
 // Si chiude uscendo con il mouse, premendo Esc o toccando fuori.
-function BadgePosizione({ testo = "Fronte spiaggia" }) {
+function BadgePosizione({ testo }) {
   const [aperto, setAperto] = useState(false);
+  const { t } = useLingua();
+  const etichetta = testo ?? t({ it: "Fronte spiaggia", en: "Beachfront" });
   const contenitore = useRef(null);
 
   useEffect(() => {
@@ -39,7 +42,7 @@ function BadgePosizione({ testo = "Fronte spiaggia" }) {
         className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/40 backdrop-blur transition-colors hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         <IconaPin />
-        {testo}
+        {etichetta}
       </button>
 
       <span
@@ -48,7 +51,7 @@ function BadgePosizione({ testo = "Fronte spiaggia" }) {
         }`}
       >
         <span className="block rounded-xl bg-superficie p-4 text-inchiostro shadow-xl">
-          <span className="block text-xs font-semibold uppercase tracking-wider text-accento-testo">Dove siamo</span>
+          <span className="block text-xs font-semibold uppercase tracking-wider text-accento-testo">{t({ it: "Dove siamo", en: "Where we are" })}</span>
           <span className="mt-1 block font-medium">{RECAPITI.indirizzo}</span>
           <a
             href={LINK_MAPPA}
@@ -56,7 +59,7 @@ function BadgePosizione({ testo = "Fronte spiaggia" }) {
             rel="noopener noreferrer"
             className="mt-2 inline-block text-sm font-semibold text-mare-testo underline underline-offset-4 hover:text-titoli"
           >
-            Apri in Google Maps
+            {t({ it: "Apri in Google Maps", en: "Open in Google Maps" })}
           </a>
         </span>
       </span>

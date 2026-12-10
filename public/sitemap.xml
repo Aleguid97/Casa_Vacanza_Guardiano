@@ -1,10 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://terrazzaamarecorallo.it/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://terrazzaamarecorallo.it/la-casa</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://terrazzaamarecorallo.it/galleria</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://terrazzaamarecorallo.it/territorio</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://terrazzaamarecorallo.it/come-prenotare</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://terrazzaamarecorallo.it/faq</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://terrazzaamarecorallo.it/richiedi-disponibilita</loc><lastmod>2026-12-08</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://terrazzaamarecorallo.it/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/en</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/la-casa</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/la-casa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/la-casa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/la-casa"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/en/la-casa</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/la-casa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/la-casa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/la-casa"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/galleria</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/galleria"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/galleria"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/galleria"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/en/galleria</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/galleria"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/galleria"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/galleria"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/territorio</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/territorio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/territorio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/territorio"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/en/territorio</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/territorio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/territorio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/territorio"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/come-prenotare</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/come-prenotare"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/come-prenotare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/come-prenotare"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/en/come-prenotare</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/come-prenotare"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/come-prenotare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/come-prenotare"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/faq</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/faq"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/en/faq</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/faq"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/richiedi-disponibilita</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/richiedi-disponibilita"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/richiedi-disponibilita"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/richiedi-disponibilita"/>
+  </url>
+  <url>
+    <loc>https://terrazzaamarecorallo.it/en/richiedi-disponibilita</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://terrazzaamarecorallo.it/richiedi-disponibilita"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://terrazzaamarecorallo.it/en/richiedi-disponibilita"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://terrazzaamarecorallo.it/richiedi-disponibilita"/>
+  </url>
 </urlset>

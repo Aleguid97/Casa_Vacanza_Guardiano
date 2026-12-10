@@ -1,11 +1,13 @@
 import { useState } from "react";
 import IconaPin from "./IconaPin";
 import { SITO, RECAPITI, MAPPA_SRC, MAPPA_PER_INDIRIZZO, LINK_MAPPA, LINK_INDICAZIONI } from "../data/sito";
+import { useLingua } from "../i18n/useLingua";
 
 // La mappa di Google si carica solo dopo un clic: finché non la apri, nessun dato
 // viene inviato a Google e non servono avvisi sui cookie per questo elemento.
 function Mappa() {
   const [caricata, setCaricata] = useState(false);
+  const { t } = useLingua();
   const src = MAPPA_SRC || MAPPA_PER_INDIRIZZO;
 
   return (
@@ -13,7 +15,7 @@ function Mappa() {
       <div className="relative aspect-4/3 w-full bg-mare-scuro sm:aspect-21/9">
         {caricata ? (
           <iframe
-            title="Mappa della posizione della casa"
+            title={t({ it: "Mappa della posizione della casa", en: "Map showing where the house is" })}
             src={src}
             loading="lazy"
             allowFullScreen
@@ -24,14 +26,17 @@ function Mappa() {
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-linear-to-br from-mare-scuro to-mare p-6 text-center text-white">
             <IconaPin className="h-10 w-10 text-accento-testo" />
             <p className="max-w-md text-sm text-white/85">
-              La mappa è fornita da Google: quando la mostri, Google può usare propri cookie. Decidi tu se caricarla.
+              {t({
+                it: "La mappa è fornita da Google: quando la mostri, Google può usare propri cookie. Decidi tu se caricarla.",
+                en: "The map is provided by Google: when you show it, Google may use its own cookies. It's up to you whether to load it.",
+              })}
             </p>
             <button
               type="button"
               onClick={() => setCaricata(true)}
               className="rounded-full bg-accento px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accento-scuro"
             >
-              Mostra la mappa
+              {t({ it: "Mostra la mappa", en: "Show the map" })}
             </button>
           </div>
         )}
@@ -41,7 +46,7 @@ function Mappa() {
         <div>
           <p className="font-semibold text-titoli">{SITO.nome}</p>
           <p className="text-sm text-inchiostro/70">{RECAPITI.indirizzo}</p>
-          <p className="mt-1 text-sm font-semibold text-accento-testo">Fronte spiaggia</p>
+          <p className="mt-1 text-sm font-semibold text-accento-testo">{t({ it: "Fronte spiaggia", en: "Beachfront" })}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <a
@@ -50,7 +55,7 @@ function Mappa() {
             rel="noopener noreferrer"
             className="rounded-full bg-mare px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-mare-scuro"
           >
-            Indicazioni stradali
+            {t({ it: "Indicazioni stradali", en: "Get directions" })}
           </a>
           <a
             href={LINK_MAPPA}
@@ -58,7 +63,7 @@ function Mappa() {
             rel="noopener noreferrer"
             className="rounded-full border border-mare-testo px-5 py-2 text-sm font-semibold text-mare-testo transition-colors hover:bg-mare hover:text-white"
           >
-            Apri in Google Maps
+            {t({ it: "Apri in Google Maps", en: "Open in Google Maps" })}
           </a>
         </div>
       </div>
